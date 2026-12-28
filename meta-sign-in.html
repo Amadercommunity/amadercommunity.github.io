@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Returning to MindGlitch HQ</title><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><main><h1>Returning to MindGlitch HQ</h1><p id="m">This page only sends the studio owner back to their own computer after signing in to Facebook. It keeps nothing. If you are a visitor, you can go to the <a href="index.html">home page</a>.</p></main>
+<script>
+// The address below is this computer itself, so nothing leaves it. Only the fields Facebook sends back are passed on.
+(function () {
+  var got = new URLSearchParams(location.search), out = new URLSearchParams();
+  ["state", "code", "error", "error_description"].forEach(function (k) { if (got.get(k)) out.set(k, got.get(k)); });
+  if (out.get("state")) location.replace("http://127.0.0.1:8000/api/oauth/meta/callback?" + out.toString());
+})();
+</script></body></html>
